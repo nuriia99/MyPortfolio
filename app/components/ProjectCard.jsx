@@ -1,0 +1,143 @@
+import Image from 'next/image'
+import {
+  AiFillGithub,
+  AiOutlineExport,
+  AiOutlineFileText,
+  AiOutlinePlayCircle,
+} from 'react-icons/ai'
+import { MdOutlineFindInPage } from 'react-icons/md'
+
+const linkClass =
+  'inline-flex items-center gap-2 text-sm font-semibold text-red-700 transition hover:text-red-900 dark:text-red-400 dark:hover:text-red-300'
+
+function ProjectVisual({ project, featured }) {
+  if (project.image) {
+    return (
+      <Image
+        src={project.image}
+        alt={project.imageAlt}
+        fill
+        sizes={featured ? '(min-width: 1024px) 45vw, 100vw' : '(min-width: 768px) 50vw, 100vw'}
+        className={`object-cover transition duration-500 group-hover:scale-[1.03] ${
+          project.imagePosition === 'left' ? 'object-left' : 'object-center'
+        }`}
+      />
+    )
+  }
+
+  return (
+    <div
+      className={`absolute inset-0 flex flex-col justify-between bg-gradient-to-br ${project.gradient} p-6 font-mono text-white`}
+    >
+      <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">
+        {project.visual.kicker}
+      </span>
+      <div className="space-y-1.5 text-sm">
+        <p className="text-emerald-300">{project.visual.prompt}</p>
+        <p className="text-white/85">{project.visual.response}</p>
+      </div>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-white/70">
+        {project.visual.footer.map((item) => (
+          <span key={item}>{item}</span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function ProjectCard({ project, featured = false, onSeeGallery }) {
+  const { links } = project
+
+  return (
+    <article
+      className={`card group overflow-hidden ${
+        featured ? 'grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]' : 'flex flex-col'
+      }`}
+    >
+      <div
+        className={`relative overflow-hidden bg-zinc-100 dark:bg-zinc-900 ${
+          featured ? 'min-h-64 lg:min-h-full' : 'h-44'
+        }`}
+      >
+        <ProjectVisual project={project} featured={featured} />
+        <span className="chip absolute left-4 top-4 z-10 border-white/30 bg-white/90 text-[11px] font-semibold text-zinc-800 shadow-sm backdrop-blur dark:border-white/20 dark:bg-gray-950/80 dark:text-zinc-100">
+          {project.category}
+        </span>
+      </div>
+
+      <div className={`flex flex-1 flex-col ${featured ? 'p-6 sm:p-8' : 'p-5'}`}>
+        <h3
+          className={`font-bold text-zinc-900 dark:text-white ${
+            featured ? 'text-xl sm:text-2xl' : 'text-lg'
+          }`}
+        >
+          {project.title}
+        </h3>
+        <p
+          className={`mt-3 text-zinc-600 dark:text-zinc-300 ${
+            featured ? 'text-sm leading-7' : 'text-sm leading-6'
+          }`}
+        >
+          {project.description}
+        </p>
+
+        {featured && project.highlights?.length > 0 ? (
+          <ul className="mt-4 space-y-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+            {project.highlights.map((highlight) => (
+              <li key={highlight} className="flex gap-3">
+                <span
+                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red-600 dark:bg-red-400"
+                  aria-hidden="true"
+                />
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label={`Technologies used in ${project.title}`}>
+          {project.tech.map((tech) => (
+            <li key={tech} className="chip text-[11px]">
+              {tech}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-auto pt-6">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-red-900/10 pt-4 dark:border-white/10">
+            {links?.code ? (
+              <a href={links.code} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <AiFillGithub className="text-lg" aria-hidden="true" />
+                Code
+              </a>
+            ) : null}
+            {links?.demo ? (
+              <a href={links.demo} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                Live demo
+                <AiOutlineExport aria-hidden="true" />
+              </a>
+            ) : null}
+            {links?.docs ? (
+              <a href={links.docs} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <AiOutlineFileText className="text-lg" aria-hidden="true" />
+                Documentation
+              </a>
+            ) : null}
+            {links?.video ? (
+              <a href={links.video} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <AiOutlinePlayCircle className="text-lg" aria-hidden="true" />
+                Video
+              </a>
+            ) : null}
+            {project.gallery && onSeeGallery ? (
+              <button type="button" onClick={onSeeGallery} className={linkClass}>
+                Gallery
+                <MdOutlineFindInPage aria-hidden="true" />
+              </button>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </article>
+  )
+}
