@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dev-nuriia99.vercel.app/sitemap.xml

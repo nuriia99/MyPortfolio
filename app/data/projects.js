@@ -1,0 +1,164 @@
+import apocrifoImg from '../../public/apocrifo.png'
+import tfgImg from '../../public/tfg1.png'
+import appleImg from '../../public/apple.png'
+import bookingImg from '../../public/booking.png'
+import easybankImg from '../../public/easybank.png'
+import personalTrainerImg from '../../public/personal-trainer.png'
+
+export const featuredProjects = [
+  {
+    id: 'apocrifo',
+    title: 'Apócrifo — AI-narrative card game',
+    category: 'Backend · .NET 10',
+    description:
+      "A single-player narrative card game where players can also write free-form actions in natural language. The LLM narrates the outcome, but never changes the game state directly: a deterministic rules engine validates every proposal and RAG keeps the story grounded in the game's canon.",
+    highlights: [
+      'Rules engine validates every LLM proposal; automated evaluations gate quality in CI.',
+      'Clean Architecture on .NET 10 with PostgreSQL + pgvector, OpenTelemetry and CI/CD to Azure Container Apps.',
+    ],
+    tech: [
+      'C# / .NET 10',
+      'ASP.NET Core',
+      'Blazor',
+      'PostgreSQL + pgvector',
+      'EF Core',
+      'Azure Container Apps',
+      'xUnit',
+    ],
+    image: apocrifoImg,
+    imageAlt: 'Apócrifo web app home screen',
+    imagePosition: 'left',
+    links: {
+      code: 'https://github.com/nuriia99/apocrifos-project',
+      demo: 'https://ca-apocrifo-web-dev.ambitiousgrass-2dffc4b2.northeurope.azurecontainerapps.io',
+    },
+  },
+  {
+    id: 'tfg',
+    title: 'Primary Care Management Platform — Final Degree Project',
+    category: 'Full-stack · TFG · Highest mark',
+    description:
+      'Multiplatform web application for primary care centres in Spain: patient search, medical history, visit creation and patient lists. Awarded the highest mark in my Final Degree Project (TFG).',
+    highlights: ['Built end to end as my Final Degree Project, from data model and REST API to tested UI.'],
+    tech: ['React', 'SASS', 'Axios', 'REST API', 'Express', 'MongoDB', 'Postman', 'Cypress'],
+    image: tfgImg,
+    imageAlt: 'Screenshot of the primary care management platform',
+    gallery: true,
+    links: {
+      code: 'https://github.com/nuriia99/tfgFrontend',
+      docs: '/memoria.pdf',
+      video: 'https://www.youtube.com/watch?v=ct58Lc0EC2c',
+    },
+  },
+  {
+    id: 'retask',
+    title: 'Retask — Smart Task Planning API',
+    category: 'Backend · .NET 10 · Clean Architecture',
+    description:
+      'A task-planning API that helps you decide what to work on today. Given your tasks and available hours, it orders them by priority and estimated duration, then hides completed tasks until their waiting period has expired.',
+    highlights: [
+      'Clean Architecture solution split into WebApi, Application, Domain, Infrastructure, XCutting and unit tests.',
+      'JWT authentication, PostgreSQL with EF Core and OpenAPI documentation with Scalar.',
+    ],
+    tech: [
+      'C# / .NET 10',
+      'ASP.NET Core Web API',
+      'PostgreSQL',
+      'EF Core',
+      'JWT',
+      'xUnit',
+      'OpenAPI / Scalar',
+    ],
+    gradient: 'from-rose-800 via-red-900 to-slate-950',
+    visual: {
+      kicker: 'Backend · .NET 10',
+      prompt: '$ dotnet test',
+      response: 'Passed! — 0 failed',
+      footer: ['Clean Architecture', 'JWT auth', 'PostgreSQL'],
+    },
+    links: {
+      code: 'https://github.com/nuriia99/Retask.WebApi',
+    },
+  },
+  {
+    id: 'railway',
+    title: 'Railway Platform Worker',
+    category: 'Backend · .NET 10 · RabbitMQ',
+    description:
+      'Background worker that consumes RabbitMQ messages and routes them to dedicated handlers using the Strategy pattern, with configurable retries, a retry queue and safe discarding after the maximum number of attempts.',
+    highlights: [
+      'Asynchronous message processing with extensible handlers and retry handling.',
+      'Unit tested with xUnit, NSubstitute and FluentAssertions; Dockerized and ready for Fly.io.',
+    ],
+    tech: ['C# / .NET 10', 'RabbitMQ', 'ASP.NET Core', 'xUnit', 'NSubstitute', 'FluentAssertions', 'Docker'],
+    gradient: 'from-slate-800 via-slate-900 to-red-950',
+    visual: {
+      kicker: 'Backend · .NET 10',
+      prompt: '$ dotnet run',
+      response: 'RabbitMQ consumer started',
+      footer: ['Strategy pattern', 'Retry queue · max 3', 'xUnit'],
+    },
+    links: {
+      code: 'https://github.com/nuriia99/Railway.Platform.WebApi',
+    },
+  },
+]
+
+export const otherProjects = [
+  {
+    id: 'apple',
+    title: 'Apple Ecommerce',
+    category: 'Full-stack · Next.js',
+    description:
+      'E-commerce storefront built with Next.js and Redux, featuring Stripe payment integration and deployed on Google Cloud.',
+    tech: ['Next.js', 'React', 'Redux', 'Tailwind CSS', 'Stripe', 'Google Cloud'],
+    image: appleImg,
+    imageAlt: 'Screenshot of the Apple Ecommerce storefront',
+    links: {
+      code: 'https://github.com/nuriia99/AppleProject',
+      demo: 'https://apple-project-git-master-nuriia99.vercel.app/',
+    },
+  },
+  {
+    id: 'booking',
+    title: 'Booking Clone',
+    category: 'Frontend · React',
+    description:
+      "Responsive clone of Booking.com's main page focused on complex image layouts, carousels and reusable UI components.",
+    tech: ['React', 'SASS'],
+    image: bookingImg,
+    imageAlt: 'Screenshot of the Booking clone homepage',
+    links: {
+      code: 'https://github.com/nuriia99/BookingProjectFrontend',
+      demo: 'https://bookclone.netlify.app/',
+    },
+  },
+  {
+    id: 'easybank',
+    title: 'Easybank Landing Page',
+    category: 'Frontend · HTML & SASS',
+    description:
+      'Frontend Mentor challenge: a responsive landing page for a fictional bank built with CSS Grid, Flexbox and animations.',
+    tech: ['HTML', 'SASS'],
+    image: easybankImg,
+    imageAlt: 'Screenshot of the Easybank landing page',
+    links: {
+      code: 'https://github.com/nuriia99/EasybankLandingPage',
+      demo: 'https://naceasybank.netlify.app/',
+    },
+  },
+  {
+    id: 'fityourself',
+    title: 'FitYourself Landing Page',
+    category: 'Frontend · Bootstrap',
+    description:
+      "Responsive landing page for a personal trainer's services, focused on layout and responsive design with Bootstrap.",
+    tech: ['HTML', 'CSS', 'Bootstrap'],
+    image: personalTrainerImg,
+    imageAlt: 'Screenshot of the FitYourself landing page',
+    links: {
+      code: 'https://github.com/nuriia99/PersonalTrainer',
+      demo: 'https://nacfityourself.netlify.app/',
+    },
+  },
+]
