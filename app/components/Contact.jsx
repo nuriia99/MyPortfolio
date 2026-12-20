@@ -52,7 +52,7 @@ export function Contact() {
           </p>
         </div>
 
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_1fr]">
           {contactLinks.map(({ label, value, href, icon: Icon, external }) => (
             <li key={label}>
               <a
