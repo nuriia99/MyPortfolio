@@ -62,16 +62,16 @@ export const featuredProjects = [
   },
   {
     id: 'railway',
-    title: 'Railway Platform Worker',
+    title: 'Email Worker',
     category: 'Backend · .NET 10 · RabbitMQ',
     description:
-      'RabbitMQ background worker that routes messages to pluggable handlers with the Strategy pattern, configurable retries and a retry queue.',
+      'RabbitMQ background worker that consumes HTML messages from a queue and sends them as emails.',
     tech: ['C# / .NET 10', 'RabbitMQ', 'ASP.NET Core', 'xUnit', 'Docker'],
     gradient: 'from-slate-800 via-slate-900 to-red-950',
     visual: {
-      kicker: 'Backend · Event-driven',
+      kicker: 'Backend · RabbitMQ · Email',
       headline: '.NET 10 API Backend',
-      description: 'RabbitMQ worker with pluggable message handlers, retries and a dedicated retry queue.',
+      description: 'Consumes HTML messages from RabbitMQ and delivers them as emails.',
     },
     links: {
       code: 'https://github.com/nuriia99/Railway.Platform.WebApi',
