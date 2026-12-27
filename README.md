@@ -1,6 +1,6 @@
 # MyPortfolio
 
-Personal portfolio of Nuria Antón — Backend Developer · C# / .NET.
+Personal portfolio of Nuria Antón — Backend Developer · .NET & AI.
 
 Deployed at: **https://dev-nuriia99.vercel.app**
 
@@ -19,7 +19,8 @@ Deployed at: **https://dev-nuriia99.vercel.app**
 ## Features
 
 - Backend-focused positioning aligned with the CV (experience, education, skills and projects)
-- Featured backend and full-stack projects with links to source code, demos and documentation
+- Applied AI skills: LLM integration, RAG, automated evals and AI-assisted development tools (GitHub Copilot, Codex, OpenCode)
+- Featured backend and full-stack projects with links to source code, demos and documentation, including the Apócrifo AI-narrative case study
 - TFG screenshot gallery with keyboard navigation and accessible dialog controls
 - Responsive layout with a mobile navigation menu
 - Light/dark theme persisted in `localStorage` and aware of `prefers-color-scheme`

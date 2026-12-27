@@ -29,7 +29,7 @@ export function About() {
                   Focus
                 </dt>
                 <dd className="mt-1 text-sm font-medium text-zinc-800 dark:text-zinc-100">
-                  Backend · C# / .NET · Cloud
+                  Backend · C# / .NET · Applied AI
                 </dd>
               </div>
               <div className="card p-4">

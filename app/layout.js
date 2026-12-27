@@ -18,9 +18,9 @@ const robotoMono = Roboto_Mono({
 })
 
 const siteUrl = 'https://dev-nuriia99.vercel.app'
-const title = 'Nuria Antón | Backend Developer · C# / .NET'
+const title = 'Nuria Antón | Backend Developer · .NET & AI'
 const description =
-  'Backend Developer at Vueling Airlines with 3+ years of experience building reliable services with C# / .NET, SQL, AWS and Azure DevOps. Based in Barcelona.'
+  'Backend Developer at Vueling Airlines with 3+ years of experience in C# / .NET, SQL, AWS and Azure DevOps. Skilled in applied AI — LLM integration, RAG and automated evals — and AI-assisted development with GitHub Copilot, Codex and OpenCode.'
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -35,6 +35,13 @@ export const metadata = {
     'C#',
     '.NET',
     'ASP.NET Core',
+    'Applied AI',
+    'LLM integration',
+    'RAG',
+    'Automated evals',
+    'GitHub Copilot',
+    'Codex',
+    'OpenCode',
     'Software Engineer',
     'Barcelona',
   ],
@@ -55,7 +62,7 @@ export const metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Nuria Antón — Backend Developer · C# / .NET',
+        alt: 'Nuria Antón — Backend Developer · .NET & AI',
       },
     ],
   },

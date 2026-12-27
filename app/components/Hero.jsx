@@ -2,6 +2,7 @@ import { AiFillGithub, AiFillLinkedin, AiOutlineFilePdf } from 'react-icons/ai'
 
 const highlights = [
   '3+ years at Vueling Airlines',
+  'Applied AI · LLM + RAG',
   'Software Engineering · UPC',
   'Highest mark in TFG',
   'Barcelona, Spain',
@@ -29,6 +30,8 @@ export function Hero() {
         <p className="mt-5 max-w-2xl text-base leading-8 text-zinc-600 dark:text-zinc-300 sm:text-lg">
           I build reliable backend services with C# / .NET at Vueling Airlines, where I&apos;ve worked for
           3+ years. Based in Barcelona and focused on clean architecture, testing and cloud-native systems.
+          My skills also include applied AI (LLM integration, RAG and automated evals) and AI-assisted
+          development with GitHub Copilot, Codex and OpenCode.
         </p>
 
         <ul className="mt-6 flex flex-wrap gap-2" aria-label="Highlights">

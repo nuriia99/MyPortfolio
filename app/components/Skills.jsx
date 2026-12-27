@@ -12,6 +12,19 @@ const skillGroups = [
     ],
   },
   {
+    title: 'AI & LLM',
+    skills: [
+      'LLM integration',
+      'Microsoft.Extensions.AI',
+      'RAG & pgvector',
+      'Local embeddings',
+      'Structured output validation',
+      'Automated evals',
+      'Guardrails',
+      'OpenTelemetry (gen_ai.*)',
+    ],
+  },
+  {
     title: 'Cloud & DevOps',
     skills: [
       'AWS',
@@ -43,9 +56,18 @@ const skillGroups = [
       'Bootstrap',
     ],
   },
+  {
+    title: 'AI-assisted development',
+    skills: [
+      'GitHub Copilot',
+      'Codex',
+      'OpenCode',
+      'Spec-driven development',
+      'AI code review',
+      'Tests & CI guardrails',
+    ],
+  },
 ]
-
-const softSkills = ['Fast learning', 'Adaptability', 'Problem solving', 'Teamwork']
 
 export function Skills() {
   return (
@@ -75,19 +97,6 @@ export function Skills() {
               </ul>
             </article>
           ))}
-        </div>
-
-        <div className="card mt-5 flex flex-col gap-3 p-6 sm:flex-row sm:items-center">
-          <h3 className="shrink-0 text-sm font-bold uppercase tracking-wider text-red-700 dark:text-red-400">
-            Working style
-          </h3>
-          <ul className="flex flex-wrap gap-2">
-            {softSkills.map((skill) => (
-              <li key={skill} className="chip">
-                {skill}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

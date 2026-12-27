@@ -51,7 +51,7 @@ export function ProjectCard({ project, featured = false, onSeeGallery }) {
   return (
     <article
       className={`card group overflow-hidden ${
-        featured ? 'grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]' : 'flex flex-col'
+        featured ? 'grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]' : 'flex flex-col'
       }`}
     >
       <div
@@ -60,12 +60,19 @@ export function ProjectCard({ project, featured = false, onSeeGallery }) {
         }`}
       >
         <ProjectVisual project={project} featured={featured} />
-        <span className="chip absolute left-4 top-4 z-10 border-white/30 bg-white/90 text-[11px] font-semibold text-zinc-800 shadow-sm backdrop-blur dark:border-white/20 dark:bg-gray-950/80 dark:text-zinc-100">
-          {project.category}
-        </span>
+        {!featured ? (
+          <span className="chip absolute left-4 top-4 z-10 border-white/30 bg-white/90 text-[11px] font-semibold text-zinc-800 shadow-sm backdrop-blur dark:border-white/20 dark:bg-gray-950/80 dark:text-zinc-100">
+            {project.category}
+          </span>
+        ) : null}
       </div>
 
       <div className={`flex flex-1 flex-col ${featured ? 'p-6 sm:p-8' : 'p-5'}`}>
+        {featured ? (
+          <span className="chip mb-3 w-fit text-[11px] font-semibold uppercase tracking-wider text-red-700 dark:text-red-300">
+            {project.category}
+          </span>
+        ) : null}
         <h3
           className={`font-bold text-zinc-900 dark:text-white ${
             featured ? 'text-xl sm:text-2xl' : 'text-lg'
@@ -80,6 +87,26 @@ export function ProjectCard({ project, featured = false, onSeeGallery }) {
         >
           {project.description}
         </p>
+
+        {featured && project.flow?.length > 0 ? (
+          <ol
+            aria-label={`${project.title} request flow`}
+            className="mt-5 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 font-mono text-[10px] font-semibold text-zinc-700 dark:text-zinc-200"
+          >
+            {project.flow.map((step, index) => (
+              <li key={step} className="flex items-center gap-1.5">
+                <span className="rounded-md border border-red-900/10 bg-white/70 px-2 py-0.5 dark:border-white/10 dark:bg-white/5">
+                  {step}
+                </span>
+                {index < project.flow.length - 1 ? (
+                  <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+                    →
+                  </span>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        ) : null}
 
         {featured && project.highlights?.length > 0 ? (
           <ul className="mt-4 space-y-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">

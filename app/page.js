@@ -27,7 +27,20 @@ const personJsonLd = {
     addressCountry: 'ES',
   },
   sameAs: ['https://www.linkedin.com/in/nuria-anton/', 'https://github.com/nuriia99'],
-  knowsAbout: ['C#', '.NET', 'ASP.NET Core', 'SQL', 'AWS', 'Azure DevOps', 'CI/CD'],
+  knowsAbout: [
+    'C#',
+    '.NET',
+    'ASP.NET Core',
+    'SQL',
+    'AWS',
+    'Azure DevOps',
+    'CI/CD',
+    'Applied AI',
+    'LLM integration',
+    'RAG',
+    'Automated evals',
+    'AI-assisted development',
+  ],
 }
 
 export default function Home() {

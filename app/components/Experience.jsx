@@ -1,6 +1,7 @@
 const roleHighlights = [
   "Lead technical and functional projects that have contributed to the company's revenue growth.",
   'Build and maintain backend services with C# / .NET and SQL, using AWS, Azure DevOps and CI/CD pipelines.',
+  'Use GitHub Copilot and Codex to accelerate implementation, refactoring and testing, reviewing all generated code before merge.',
   'Collaborate with cross-functional teams in Agile/Scrum, combining technical delivery with teamwork and problem solving.',
 ]
 
