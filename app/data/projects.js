@@ -1,4 +1,4 @@
-import apocrifoImg from '../../public/apocrifo.png'
+import apocrifoImg from '../../public/apocrifo.jpg'
 import tfgImg from '../../public/tfg1.png'
 import appleImg from '../../public/apple.png'
 import bookingImg from '../../public/booking.png'
@@ -29,8 +29,8 @@ export const featuredProjects = [
       'xUnit',
     ],
     image: apocrifoImg,
-    imageAlt: 'Apócrifo web app home screen',
-    imagePosition: 'left',
+    imageAlt: 'Apócrifo in-game card selection screen with three face-down cards',
+    layout: 'stacked',
     links: {
       code: 'https://github.com/nuriia99/apocrifos-project',
       demo: 'https://ca-apocrifo-web-dev.ambitiousgrass-2dffc4b2.northeurope.azurecontainerapps.io',
@@ -74,10 +74,9 @@ export const featuredProjects = [
     ],
     gradient: 'from-rose-800 via-red-900 to-slate-950',
     visual: {
-      kicker: 'Backend · .NET 10',
-      prompt: '$ dotnet test',
-      response: 'Passed! — 0 failed',
-      footer: ['Clean Architecture', 'JWT auth', 'PostgreSQL'],
+      kicker: 'Backend · Clean Architecture',
+      headline: '.NET 10 API Backend',
+      description: 'Smart task planning API that orders tasks by priority and available hours, with JWT auth and PostgreSQL.',
     },
     links: {
       code: 'https://github.com/nuriia99/Retask.WebApi',
@@ -96,10 +95,9 @@ export const featuredProjects = [
     tech: ['C# / .NET 10', 'RabbitMQ', 'ASP.NET Core', 'xUnit', 'NSubstitute', 'FluentAssertions', 'Docker'],
     gradient: 'from-slate-800 via-slate-900 to-red-950',
     visual: {
-      kicker: 'Backend · .NET 10',
-      prompt: '$ dotnet run',
-      response: 'RabbitMQ consumer started',
-      footer: ['Strategy pattern', 'Retry queue · max 3', 'xUnit'],
+      kicker: 'Backend · Event-driven',
+      headline: '.NET 10 API Backend',
+      description: 'RabbitMQ worker with pluggable message handlers, retries and a dedicated retry queue.',
     },
     links: {
       code: 'https://github.com/nuriia99/Railway.Platform.WebApi',
