@@ -11,12 +11,12 @@ export const featuredProjects = [
     title: 'Apócrifo — AI-narrative card game',
     category: 'Applied AI · .NET 10 · LLM',
     description:
-      'A single-player narrative card game where players can write free-form actions in natural language. The LLM narrates the outcome but never changes game state directly: a deterministic rules engine validates every proposal, while RAG keeps the story grounded in canon.',
+      'A single-player narrative card game with 28 cards across 3 acts and 3 routes. Players can write free-form actions in natural language; the LLM narrates the outcome but never changes game state directly — a deterministic rules engine validates every proposal while RAG keeps the story grounded in canon.',
     flow: ['Action', 'LLM (IChatClient)', 'JSON proposal', 'Rules engine', 'Accept / Reject'],
     highlights: [
       'Rules engine validates every LLM proposal; invalid output is retried once, then degraded safely.',
-      'RAG over the canon with local embeddings and PostgreSQL + pgvector.',
-      'Automated evals gate CI; OpenTelemetry gen_ai.*; Azure Container Apps via OIDC.',
+      'Hybrid RAG: vector + Spanish full-text search with RRF and reranking, local embeddings and PostgreSQL + pgvector.',
+      '20 eval cases with a 20/20 baseline gate CI; OpenTelemetry gen_ai.* traces, rate limiting and nonced CSP; Azure Container Apps via OIDC.',
     ],
     tech: [
       'C# / .NET 10',
@@ -24,6 +24,7 @@ export const featuredProjects = [
       'Blazor',
       'Microsoft.Extensions.AI',
       'PostgreSQL + pgvector',
+      'OpenTelemetry',
       'Azure Container Apps',
       'xUnit',
     ],
