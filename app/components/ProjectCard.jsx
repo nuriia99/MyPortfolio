@@ -10,9 +10,33 @@ import { MdOutlineFindInPage } from 'react-icons/md'
 const linkClass =
   'inline-flex items-center gap-2 text-sm font-semibold text-red-700 transition hover:text-red-900 dark:text-red-400 dark:hover:text-red-300'
 
+const coverImageClass = 'object-cover object-center transition duration-500 group-hover:scale-[1.03]'
+
 function ProjectVisual({ project, featured }) {
   if (project.image) {
-    const isContained = project.imageFit === 'contain'
+    if (project.imagePortrait) {
+      return (
+        <>
+          <Image
+            src={project.imagePortrait}
+            alt={project.imageAlt}
+            fill
+            quality={90}
+            sizes="(min-width: 1024px) 455px, 1px"
+            className={`hidden lg:block ${coverImageClass}`}
+          />
+          <Image
+            src={project.image}
+            alt=""
+            aria-hidden="true"
+            fill
+            quality={90}
+            sizes="(min-width: 1024px) 1px, 100vw"
+            className={`lg:hidden ${coverImageClass}`}
+          />
+        </>
+      )
+    }
 
     return (
       <Image
@@ -21,13 +45,7 @@ function ProjectVisual({ project, featured }) {
         fill
         quality={90}
         sizes={featured ? '(min-width: 1024px) 45vw, 100vw' : '(min-width: 768px) 50vw, 100vw'}
-        className={
-          isContained
-            ? 'object-contain'
-            : `object-cover transition duration-500 group-hover:scale-[1.03] ${
-                project.imagePosition === 'left' ? 'object-left' : 'object-center'
-              }`
-        }
+        className={coverImageClass}
       />
     )
   }
@@ -47,12 +65,11 @@ function ProjectVisual({ project, featured }) {
 
 export function ProjectCard({ project, featured = false, onSeeGallery }) {
   const { links } = project
-  const imageBackground =
-    project.imageFit !== 'contain'
-      ? 'bg-zinc-100 dark:bg-zinc-900'
-      : project.imageBackground === 'light'
-        ? 'bg-[#dbeefe] dark:bg-zinc-800'
-        : 'bg-[#070d0c]'
+  const mediaSizeClass = featured
+    ? project.imagePortrait
+      ? `${project.landscapeAspectClass} lg:min-h-full`
+      : 'min-h-64 lg:min-h-full'
+    : 'h-44'
 
   return (
     <article
@@ -60,11 +77,7 @@ export function ProjectCard({ project, featured = false, onSeeGallery }) {
         featured ? 'grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]' : 'flex flex-col'
       }`}
     >
-      <div
-        className={`relative overflow-hidden ${imageBackground} ${
-          featured ? 'min-h-64 lg:min-h-full' : 'h-44'
-        }`}
-      >
+      <div className={`relative overflow-hidden bg-zinc-100 dark:bg-zinc-900 ${mediaSizeClass}`}>
         <ProjectVisual project={project} featured={featured} />
         {!featured ? (
           <span className="chip absolute left-4 top-4 z-10 border-white/30 bg-white/90 text-[11px] font-semibold text-zinc-800 shadow-sm backdrop-blur dark:border-white/20 dark:bg-gray-950/80 dark:text-zinc-100">

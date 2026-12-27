@@ -1,5 +1,7 @@
 import apocrifoImg from '../../public/apocrifo.jpg'
+import apocrifoPortraitImg from '../../public/apocrifo-portrait.jpg'
 import tfgImg from '../../public/tfg1.png'
+import tfgPortraitImg from '../../public/tfg-portrait.jpg'
 import appleImg from '../../public/apple.png'
 import bookingImg from '../../public/booking.png'
 import easybankImg from '../../public/easybank.png'
@@ -29,9 +31,9 @@ export const featuredProjects = [
       'xUnit',
     ],
     image: apocrifoImg,
-    imageAlt: 'Apócrifo in-game card selection screen with three face-down cards',
-    imageFit: 'contain',
-    imageBackground: 'dark',
+    imagePortrait: apocrifoPortraitImg,
+    landscapeAspectClass: 'aspect-[1680/860] lg:aspect-auto',
+    imageAlt: 'Apócrifo in-game card selection screen with face-down cards',
     links: {
       code: 'https://github.com/nuriia99/apocrifos-project',
       demo: 'https://ca-apocrifo-web-dev.ambitiousgrass-2dffc4b2.northeurope.azurecontainerapps.io',
@@ -46,9 +48,9 @@ export const featuredProjects = [
     highlights: ['Built end to end as my Final Degree Project, from data model and REST API to tested UI.'],
     tech: ['React', 'SASS', 'Axios', 'REST API', 'Express', 'MongoDB', 'Postman', 'Cypress'],
     image: tfgImg,
-    imageAlt: 'Screenshot of the primary care management platform',
-    imageFit: 'contain',
-    imageBackground: 'light',
+    imagePortrait: tfgPortraitImg,
+    landscapeAspectClass: 'aspect-[1070/623] lg:aspect-auto',
+    imageAlt: 'Screenshots of the primary care management platform: patient notes and visits',
     gallery: true,
     links: {
       code: 'https://github.com/nuriia99/tfgFrontend',
