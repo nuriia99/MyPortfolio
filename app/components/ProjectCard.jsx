@@ -14,37 +14,13 @@ const coverImageClass = 'object-cover object-center transition duration-500 grou
 
 function ProjectVisual({ project, featured }) {
   if (project.image) {
-    if (project.imagePortrait) {
-      return (
-        <>
-          <Image
-            src={project.imagePortrait}
-            alt={project.imageAlt}
-            fill
-            quality={90}
-            sizes="(min-width: 1024px) 455px, 1px"
-            className={`hidden lg:block ${coverImageClass}`}
-          />
-          <Image
-            src={project.image}
-            alt=""
-            aria-hidden="true"
-            fill
-            quality={90}
-            sizes="(min-width: 1024px) 1px, 100vw"
-            className={`lg:hidden ${coverImageClass}`}
-          />
-        </>
-      )
-    }
-
     return (
       <Image
         src={project.image}
         alt={project.imageAlt}
         fill
         quality={90}
-        sizes={featured ? '(min-width: 1024px) 45vw, 100vw' : '(min-width: 768px) 50vw, 100vw'}
+        sizes={featured ? '(min-width: 1280px) 455px, 100vw' : '(min-width: 768px) 50vw, 100vw'}
         className={coverImageClass}
       />
     )
@@ -66,15 +42,15 @@ function ProjectVisual({ project, featured }) {
 export function ProjectCard({ project, featured = false, onSeeGallery }) {
   const { links } = project
   const mediaSizeClass = featured
-    ? project.imagePortrait
-      ? `${project.landscapeAspectClass} lg:min-h-full`
-      : 'min-h-64 lg:min-h-full'
+    ? project.imageAspectClass
+      ? `${project.imageAspectClass} xl:min-h-full`
+      : 'min-h-64 xl:min-h-full'
     : 'h-44'
 
   return (
     <article
       className={`card group overflow-hidden ${
-        featured ? 'grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]' : 'flex flex-col'
+        featured ? 'grid xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]' : 'flex flex-col'
       }`}
     >
       <div className={`relative overflow-hidden bg-zinc-100 dark:bg-zinc-900 ${mediaSizeClass}`}>
@@ -86,71 +62,49 @@ export function ProjectCard({ project, featured = false, onSeeGallery }) {
         ) : null}
       </div>
 
-      <div className={`flex flex-1 flex-col ${featured ? 'p-6 sm:p-8' : 'p-5'}`}>
+      <div className={`flex flex-1 flex-col ${featured ? 'p-4' : 'p-5'}`}>
         {featured ? (
-          <span className="chip mb-3 w-fit text-[11px] font-semibold uppercase tracking-wider text-red-700 dark:text-red-300">
+          <span className="chip mb-2 w-fit px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-red-700 dark:text-red-300">
             {project.category}
           </span>
         ) : null}
         <h3
           className={`font-bold text-zinc-900 dark:text-white ${
-            featured ? 'text-xl sm:text-2xl' : 'text-lg'
+            featured ? 'text-lg leading-snug sm:text-xl' : 'text-lg'
           }`}
         >
           {project.title}
         </h3>
         <p
-          className={`mt-3 text-zinc-600 dark:text-zinc-300 ${
-            featured ? 'text-sm leading-7' : 'text-sm leading-6'
-          }`}
+          className={
+            featured
+              ? 'mt-1.5 text-[13px] leading-5 text-zinc-600 dark:text-zinc-300'
+              : 'mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300'
+          }
         >
           {project.description}
         </p>
 
-        {featured && project.flow?.length > 0 ? (
-          <ol
-            aria-label={`${project.title} request flow`}
-            className="mt-5 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 font-mono text-[10px] font-semibold text-zinc-700 dark:text-zinc-200"
-          >
-            {project.flow.map((step, index) => (
-              <li key={step} className="flex items-center gap-1.5">
-                <span className="rounded-md border border-red-900/10 bg-white/70 px-2 py-0.5 dark:border-white/10 dark:bg-white/5">
-                  {step}
-                </span>
-                {index < project.flow.length - 1 ? (
-                  <span aria-hidden="true" className="text-red-600 dark:text-red-400">
-                    →
-                  </span>
-                ) : null}
-              </li>
-            ))}
-          </ol>
-        ) : null}
-
-        {featured && project.highlights?.length > 0 ? (
-          <ul className="mt-4 space-y-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
-            {project.highlights.map((highlight) => (
-              <li key={highlight} className="flex gap-3">
-                <span
-                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red-600 dark:bg-red-400"
-                  aria-hidden="true"
-                />
-                <span>{highlight}</span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        <ul className="mt-5 flex flex-wrap gap-2" aria-label={`Technologies used in ${project.title}`}>
+        <ul
+          className={`flex flex-wrap ${featured ? 'mt-3 gap-1.5' : 'mt-5 gap-2'}`}
+          aria-label={`Technologies used in ${project.title}`}
+        >
           {project.tech.map((tech) => (
-            <li key={tech} className="chip text-[11px]">
+            <li
+              key={tech}
+              className={`chip ${featured ? 'px-2 py-0.5 text-[10px]' : 'text-[11px]'}`}
+            >
               {tech}
             </li>
           ))}
         </ul>
 
-        <div className="mt-auto pt-6">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-red-900/10 pt-4 dark:border-white/10">
+        <div className={`mt-auto ${featured ? 'pt-3' : 'pt-6'}`}>
+          <div
+            className={`flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-red-900/10 dark:border-white/10 ${
+              featured ? 'pt-3' : 'pt-4'
+            }`}
+          >
             {links?.code ? (
               <a href={links.code} target="_blank" rel="noopener noreferrer" className={linkClass}>
                 <AiFillGithub className="text-lg" aria-hidden="true" />
