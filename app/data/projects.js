@@ -30,7 +30,8 @@ export const featuredProjects = [
     ],
     image: apocrifoImg,
     imageAlt: 'Apócrifo in-game card selection screen with three face-down cards',
-    layout: 'stacked',
+    imageFit: 'contain',
+    imageBackground: 'dark',
     links: {
       code: 'https://github.com/nuriia99/apocrifos-project',
       demo: 'https://ca-apocrifo-web-dev.ambitiousgrass-2dffc4b2.northeurope.azurecontainerapps.io',
@@ -46,6 +47,8 @@ export const featuredProjects = [
     tech: ['React', 'SASS', 'Axios', 'REST API', 'Express', 'MongoDB', 'Postman', 'Cypress'],
     image: tfgImg,
     imageAlt: 'Screenshot of the primary care management platform',
+    imageFit: 'contain',
+    imageBackground: 'light',
     gallery: true,
     links: {
       code: 'https://github.com/nuriia99/tfgFrontend',

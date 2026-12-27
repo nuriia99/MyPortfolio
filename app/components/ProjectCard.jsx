@@ -11,24 +11,18 @@ const linkClass =
   'inline-flex items-center gap-2 text-sm font-semibold text-red-700 transition hover:text-red-900 dark:text-red-400 dark:hover:text-red-300'
 
 function ProjectVisual({ project, featured }) {
-  const isStacked = project.layout === 'stacked'
-
   if (project.image) {
+    const isContained = project.imageFit === 'contain'
+
     return (
       <Image
         src={project.image}
         alt={project.imageAlt}
         fill
         quality={90}
-        sizes={
-          isStacked
-            ? '(min-width: 1152px) 1072px, 100vw'
-            : featured
-              ? '(min-width: 1024px) 45vw, 100vw'
-              : '(min-width: 768px) 50vw, 100vw'
-        }
+        sizes={featured ? '(min-width: 1024px) 45vw, 100vw' : '(min-width: 768px) 50vw, 100vw'}
         className={
-          isStacked
+          isContained
             ? 'object-contain'
             : `object-cover transition duration-500 group-hover:scale-[1.03] ${
                 project.imagePosition === 'left' ? 'object-left' : 'object-center'
@@ -53,23 +47,22 @@ function ProjectVisual({ project, featured }) {
 
 export function ProjectCard({ project, featured = false, onSeeGallery }) {
   const { links } = project
-  const isStacked = featured && project.layout === 'stacked'
+  const imageBackground =
+    project.imageFit !== 'contain'
+      ? 'bg-zinc-100 dark:bg-zinc-900'
+      : project.imageBackground === 'light'
+        ? 'bg-[#dbeefe] dark:bg-zinc-800'
+        : 'bg-[#070d0c]'
 
   return (
     <article
       className={`card group overflow-hidden ${
-        featured
-          ? isStacked
-            ? 'flex flex-col'
-            : 'grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]'
-          : 'flex flex-col'
+        featured ? 'grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]' : 'flex flex-col'
       }`}
     >
       <div
-        className={`relative overflow-hidden ${
-          isStacked
-            ? 'aspect-[2/1] w-full bg-[#070d0c]'
-            : `bg-zinc-100 dark:bg-zinc-900 ${featured ? 'min-h-64 lg:min-h-full' : 'h-44'}`
+        className={`relative overflow-hidden ${imageBackground} ${
+          featured ? 'min-h-64 lg:min-h-full' : 'h-44'
         }`}
       >
         <ProjectVisual project={project} featured={featured} />
