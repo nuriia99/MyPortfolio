@@ -1,0 +1,70 @@
+export const skillGroups = [
+  {
+    title: 'Backend',
+    skills: [
+      'C# / .NET',
+      'ASP.NET Core',
+      'REST APIs',
+      'Entity Framework Core',
+      'Clean Architecture',
+      'SOLID',
+      'xUnit',
+    ],
+  },
+  {
+    title: 'AI & LLM',
+    skills: [
+      'LLM integration',
+      'Microsoft.Extensions.AI',
+      'RAG & pgvector',
+      'Local embeddings',
+      'Structured output validation',
+      'Automated evals',
+      'Guardrails',
+      'OpenTelemetry (gen_ai.*)',
+    ],
+  },
+  {
+    title: 'Cloud & DevOps',
+    skills: [
+      'AWS',
+      'Azure DevOps',
+      'Azure Container Apps',
+      'Docker',
+      'CI/CD',
+      'GitHub Actions',
+      'OpenTelemetry',
+      'Git & GitHub',
+    ],
+  },
+  {
+    title: 'Databases',
+    skills: ['SQL', 'PostgreSQL', 'MySQL', 'MongoDB'],
+  },
+  {
+    title: 'Frontend',
+    skills: [
+      'JavaScript',
+      'TypeScript',
+      'React',
+      'Next.js',
+      'Redux',
+      'HTML',
+      'CSS',
+      'SASS',
+      'Tailwind CSS',
+      'Bootstrap',
+    ],
+  },
+  {
+    title: 'AI-assisted development',
+    skills: [
+      'GitHub Copilot',
+      'Codex',
+      'OpenCode',
+      'Spec-driven development',
+      'AI code review',
+      'Tests & CI guardrails',
+    ],
+  },
+]
