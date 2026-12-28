@@ -1,26 +1,23 @@
 import Image from 'next/image'
-import face from '../../public/face.png'
+import face from '@/public/face.png'
+import { aboutContent } from '@/content/site'
+import { SectionHeading } from '@/components/ui/SectionHeading'
 
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="border-t border-red-900/10 py-16 dark:border-white/10 sm:py-20">
       <div className="section-container">
-        <h2 id="about-title" className="section-heading">
-          <span className="text-red-400 dark:text-red-500">01.</span>
+        <SectionHeading id="about-title" number="01">
           About me
-        </h2>
+        </SectionHeading>
 
         <div className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
           <div>
             <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-300 sm:text-base sm:leading-8">
-              Hi, I&apos;m Nuria — a Backend Developer based in Barcelona. I studied Software Engineering at UPC
-              and since 2023 I&apos;ve been working at Vueling Airlines, where I lead technical and functional
-              projects that contribute to the company&apos;s revenue growth.
+              {aboutContent.paragraphs[0]}
             </p>
             <p className="mt-4 text-sm leading-7 text-zinc-600 dark:text-zinc-300 sm:text-base sm:leading-8">
-              I enjoy building reliable backend services with C# / .NET, well-defined architecture and
-              automated tests. My Final Degree Project — a multiplatform healthcare web app for primary care
-              centres — was awarded the highest mark.
+              {aboutContent.paragraphs[1]}
             </p>
 
             <dl className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -29,7 +26,7 @@ export function About() {
                   Focus
                 </dt>
                 <dd className="mt-1 text-sm font-medium text-zinc-800 dark:text-zinc-100">
-                  Backend · C# / .NET · Applied AI
+                  {aboutContent.focus}
                 </dd>
               </div>
               <div className="card p-4">
@@ -37,7 +34,7 @@ export function About() {
                   Languages
                 </dt>
                 <dd className="mt-1 text-sm font-medium text-zinc-800 dark:text-zinc-100">
-                  Spanish (native) · Catalan (native) · English (B2)
+                  {aboutContent.languages}
                 </dd>
               </div>
             </dl>

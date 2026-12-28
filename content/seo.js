@@ -1,0 +1,46 @@
+import { site } from '@/content/site'
+
+export const seo = {
+  title: `${site.shortName} | ${site.role} · .NET & AI`,
+  titleTemplate: `%s | ${site.shortName}`,
+  description:
+    'Backend Developer at Vueling Airlines with 3+ years of experience in C# / .NET, SQL, AWS and Azure DevOps. Skilled in applied AI — LLM integration, RAG and automated evals — and AI-assisted development with GitHub Copilot, Codex and OpenCode.',
+  keywords: [
+    'Nuria Antón',
+    'Backend Developer',
+    'C#',
+    '.NET',
+    'ASP.NET Core',
+    'Applied AI',
+    'LLM integration',
+    'RAG',
+    'Automated evals',
+    'GitHub Copilot',
+    'Codex',
+    'OpenCode',
+    'Software Engineer',
+    'Barcelona',
+  ],
+  siteName: site.shortName,
+  locale: 'en_US',
+  ogImage: {
+    url: '/og-image.png',
+    width: 1200,
+    height: 630,
+    alt: 'Nuria Antón — Backend Developer · .NET & AI',
+  },
+  knowsAbout: [
+    'C#',
+    '.NET',
+    'ASP.NET Core',
+    'SQL',
+    'AWS',
+    'Azure DevOps',
+    'CI/CD',
+    'Applied AI',
+    'LLM integration',
+    'RAG',
+    'Automated evals',
+    'AI-assisted development',
+  ],
+}

@@ -1,9 +1,16 @@
-import apocrifoImg from '../../public/apocrifo.jpg'
-import tfgImg from '../../public/tfg1.png'
-import appleImg from '../../public/apple.png'
-import bookingImg from '../../public/booking.png'
-import easybankImg from '../../public/easybank.png'
-import personalTrainerImg from '../../public/personal-trainer.png'
+import apocrifoImg from '@/public/apocrifo.jpg'
+import tfg1Img from '@/public/tfg1.png'
+import tfg2Img from '@/public/tfg2.png'
+import tfg3Img from '@/public/tfg3.png'
+import tfg4Img from '@/public/tfg4.png'
+import tfg5Img from '@/public/tfg5.png'
+import appleImg from '@/public/apple.png'
+import bookingImg from '@/public/booking.png'
+import easybankImg from '@/public/easybank.png'
+import personalTrainerImg from '@/public/personal-trainer.png'
+
+export const projectsIntro =
+  'A mix of backend .NET projects and full-stack work. Every card links to its source code — and to a live demo where one is available.'
 
 export const featuredProjects = [
   {
@@ -12,12 +19,7 @@ export const featuredProjects = [
     category: 'Applied AI · .NET 10 · LLM',
     description:
       'Narrative card game with 28 cards: players write free-form actions, the LLM narrates, a deterministic rules engine validates every proposal and RAG keeps the story in canon.',
-    tech: [
-      'C# / .NET 10',
-      'ASP.NET Core',
-      'Microsoft.Extensions.AI',
-      'PostgreSQL + pgvector',
-    ],
+    tech: ['C# / .NET 10', 'ASP.NET Core', 'Microsoft.Extensions.AI', 'PostgreSQL + pgvector'],
     image: apocrifoImg,
     imageAspectClass: 'aspect-[1680/860]',
     imageAlt: 'Apócrifo in-game card selection screen with face-down cards',
@@ -33,7 +35,7 @@ export const featuredProjects = [
     description:
       'Multiplatform web app for primary care centres in Spain: patient search, medical history, visits and patient lists. Awarded the highest mark in my TFG.',
     tech: ['React', 'SASS', 'REST API', 'Express', 'MongoDB', 'Cypress'],
-    image: tfgImg,
+    image: tfg1Img,
     imageAspectClass: 'aspect-[1070/623]',
     imageAlt: 'Screenshot of the primary care management platform',
     gallery: true,
@@ -137,3 +139,5 @@ export const otherProjects = [
     },
   },
 ]
+
+export const tfgGallerySlides = [tfg1Img, tfg2Img, tfg3Img, tfg4Img, tfg5Img]

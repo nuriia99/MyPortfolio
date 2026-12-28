@@ -1,15 +1,8 @@
-'use client'
-
-import { useCallback, useState } from 'react'
-import { featuredProjects, otherProjects } from '../data/projects'
-import { Carousel } from './Carousel'
-import { ProjectCard } from './ProjectCard'
+import { featuredProjects, otherProjects, projectsIntro } from '@/content/projects'
+import { ProjectCard } from '@/components/projects/ProjectCard'
+import { SectionHeading } from '@/components/ui/SectionHeading'
 
 export function Projects() {
-  const [galleryOpen, setGalleryOpen] = useState(false)
-  const openGallery = useCallback(() => setGalleryOpen(true), [])
-  const closeGallery = useCallback(() => setGalleryOpen(false), [])
-
   return (
     <section
       id="projects"
@@ -17,18 +10,16 @@ export function Projects() {
       className="border-t border-red-900/10 py-16 dark:border-white/10 sm:py-20"
     >
       <div className="section-container">
-        <h2 id="projects-title" className="section-heading">
-          <span className="text-red-400 dark:text-red-500">04.</span>
+        <SectionHeading id="projects-title" number="04">
           Projects
-        </h2>
+        </SectionHeading>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-600 dark:text-zinc-300">
-          A mix of backend .NET projects and full-stack work. Every card links to its source code — and to a
-          live demo where one is available.
+          {projectsIntro}
         </p>
 
         <div className="mt-8 space-y-6">
           {featuredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} featured onSeeGallery={openGallery} />
+            <ProjectCard key={project.id} project={project} featured />
           ))}
         </div>
 
@@ -43,8 +34,6 @@ export function Projects() {
           ))}
         </div>
       </div>
-
-      {galleryOpen ? <Carousel onClose={closeGallery} /> : null}
     </section>
   )
 }
